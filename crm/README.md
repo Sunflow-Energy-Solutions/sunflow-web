@@ -139,9 +139,9 @@ land as a New lead with a call-today reminder. Repeat enquiries with the same em
 3. Create a **Webhook destination** with URL `https://<CRM address>/api/pylon-webhook` and the events `web_proposals.signed`
    (customer e-signed a proposal) and, if you take deposits through Pylon, `gateway_payments.created`.
 4. Pylon shows a secret for the destination: add it as `PYLON_WEBHOOK_SECRET` (Secret) and redeploy the CRM.
-5. How it fits together: staff click **Design in Pylon** on a job (the job's id travels to Pylon as the project's reference number), build and
+5. How it fits together: staff click **Design in Pylon** on a job (the customer's details are filled in; the reference number is left alone so Pylon keeps your own SUN-0000-0000-1 numbering), build and
    send as many designs as needed, and only when the customer **signs** does the CRM update that job from the signed design.
-   If the reference is missing the CRM falls back to matching the customer's email, and if nobody matches it creates the customer.
+   The CRM matches the signed design to the job by the customer's email (so keep the same email in Pylon), and if nobody matches it creates the customer.
 6. **Jobs signed before this was connected**: More -> Pylon: import signed jobs. Pick a period, Find signed jobs, tick the ones to bring in, Import.
    Each shows whether it will update an existing job, add to an existing customer or create a new one; nothing is imported until you choose it, and a
    project is never imported twice.

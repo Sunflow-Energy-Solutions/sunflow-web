@@ -8,8 +8,8 @@ import { newNote, nowIso, ownerOf, row, saveRows, type Rec, type Row } from "./_
  *  - web_proposals.signed: the customer e-signed a proposal. The job in the CRM is filled from THAT design and moved to Won.
  *    Designs that were only sent, not signed, never reach the CRM.
  *  - gateway_payments.created: a deposit / payment was made through Pylon; recorded on the job.
- * Jobs are matched by the reference_number the CRM puts on the project when you click "Design in Pylon" (the job's id),
- * falling back to the customer's email. Replies 200 for events we ignore, 500 for temporary problems so Pylon retries.
+ * Jobs are matched by the customer's email (older projects also carry the job id as reference_number).
+ * Replies 200 for events we ignore, 500 for temporary problems so Pylon retries.
  */
 export async function POST(request: Request): Promise<Response> {
   try {

@@ -3,7 +3,7 @@ import {
   addDays, dealsFor, findCustomerByEmail, getRecord, melbourneToday, newCustomer, newDeal, newNote, newTask, nowIso, openAutoTasks, ownerOf, row, saveRows, type Rec, type Row,
 } from "./_records.js";
 
-/** The deal this Pylon project belongs to: by reference_number (the deal id), else by the customer's email. */
+/** The deal this Pylon project belongs to: by the customer's email (and, for older projects, a reference_number that is a CRM job id). */
 export async function matchDeal(p: PylonProject, eventEmail: string): Promise<{ deal: Rec | null; customer: Rec | null }> {
   if (p.reference) {
     const deal = await getRecord("deal", p.reference);

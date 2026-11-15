@@ -105,8 +105,9 @@ export const mapsHref = (c: Pick<Customer, "address" | "suburb" | "postcode" | "
 
 /**
  * Pylon deep link (https://getpylon.com/developers/guides/deep-linking/): opens Pylon's map at the
- * customer's address with name, email and phone pre-filled. reference_number must be unique per
- * Pylon project, so the job (deal) id is used. Returns null when there's no address to search.
+ * customer's address with name, email and phone pre-filled. Deliberately NO reference_number: Pylon prints it on
+ * the proposal as "Reference #", and Sunflow's own numbering (SUN-0000-0022-1) must stay. Signed designs are matched
+ * back to the job by the customer's email instead. Returns null when there's no address to search.
  */
 export function pylonLink(c: Customer, deal: Deal): string | null {
   const address = [c.address, c.suburb, [c.state || "VIC", c.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -117,7 +118,6 @@ export function pylonLink(c: Customer, deal: Deal): string | null {
   u.searchParams.set("customer_name", fullName(c));
   if (c.email.trim()) u.searchParams.set("customer_email", c.email.trim());
   if (c.phone.trim()) u.searchParams.set("customer_phone", c.phone.trim());
-  u.searchParams.set("reference_number", deal.id);
   return u.toString();
 }
 
