@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { BarChart3, CalendarCheck, CalendarDays, Home, KanbanSquare, Mail, MoreHorizontal, Plus, Users } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import ContactPrompt from "./components/ContactPrompt";
 import { CustomerSheet } from "./components/forms";
 import { cloudEnabled, supabase } from "./cloud";
 import Calendar from "./screens/Calendar";
@@ -112,6 +113,7 @@ function Shell({ email }: { email?: string }) {
         ))}
       </nav>
 
+      <ContactPrompt />
       {adding && <CustomerSheet onClose={() => setAdding(false)} onSaved={(c) => (location.hash = `#/customers/${c.id}`)} />}
     </div>
   );

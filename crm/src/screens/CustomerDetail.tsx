@@ -60,9 +60,9 @@ export default function CustomerDetail({ id }: { id: string }) {
         </div>
 
         <div className="mt-4 grid grid-cols-4 gap-2">
-          <Action href={c.phone ? telHref(c.phone) : undefined} icon={<Phone className="size-5" />} label="Call" primary />
-          <Action href={c.phone ? smsHref(c.phone) : undefined} icon={<MessageSquare className="size-5" />} label="Text" />
-          <Action href={c.email ? `mailto:${c.email}` : undefined} icon={<Mail className="size-5" />} label="Email" />
+          <Action customerId={c.id} href={c.phone ? telHref(c.phone) : undefined} icon={<Phone className="size-5" />} label="Call" primary />
+          <Action customerId={c.id} href={c.phone ? smsHref(c.phone) : undefined} icon={<MessageSquare className="size-5" />} label="Text" />
+          <Action customerId={c.id} href={c.email ? `mailto:${c.email}` : undefined} icon={<Mail className="size-5" />} label="Email" />
           <Action href={c.address || c.suburb ? mapsHref(c) : undefined} icon={<MapPin className="size-5" />} label="Map" external />
         </div>
 
@@ -186,10 +186,10 @@ export default function CustomerDetail({ id }: { id: string }) {
   );
 }
 
-function Action({ href, icon, label, primary, external }: { href?: string; icon: React.ReactNode; label: string; primary?: boolean; external?: boolean }) {
+function Action({ href, icon, label, primary, external, customerId }: { customerId?: string; href?: string; icon: React.ReactNode; label: string; primary?: boolean; external?: boolean }) {
   const cls = `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold ${primary ? "bg-solar-500 text-navy-900" : "bg-mist-100 text-navy-800"}`;
   if (!href) return <span className={`${cls} opacity-40`}>{icon}{label}</span>;
-  return <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{icon}{label}</a>;
+  return <a href={href} data-customer={customerId} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{icon}{label}</a>;
 }
 
 const Row = ({ k, v, href }: { k: string; v: string; href?: string }) => (

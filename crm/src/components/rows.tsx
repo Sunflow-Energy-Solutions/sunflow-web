@@ -31,7 +31,7 @@ export function TaskRow({ task, onEdit, showCustomer = true }: { task: Task; onE
         <span className="block truncate text-sm text-mist-500">{task.note || "(no note)"}</span>
       </button>
       {showCustomer && c?.phone && !task.done && (
-        <a href={telHref(c.phone)} aria-label={`Call ${fullName(c)}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-solar-500 text-navy-900">
+        <a href={telHref(c.phone)} data-customer={c.id} aria-label={`Call ${fullName(c)}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-solar-500 text-navy-900">
           <Phone className="size-5" />
         </a>
       )}

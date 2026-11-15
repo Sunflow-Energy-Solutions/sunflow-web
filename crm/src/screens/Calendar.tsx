@@ -262,7 +262,7 @@ function EventRow({ e, compact, showDate }: { e: CalEvent; compact?: boolean; sh
         {!compact && e.sub && <span className="block truncate text-sm text-mist-500">{e.sub}</span>}
       </a>
       {!compact && c?.phone && !e.done && (
-        <a href={telHref(c.phone)} aria-label={`Call ${fullName(c)}`} className="grid size-10 shrink-0 place-items-center rounded-full bg-solar-500 text-navy-900"><Phone className="size-4" /></a>
+        <a href={telHref(c.phone)} data-customer={c.id} aria-label={`Call ${fullName(c)}`} className="grid size-10 shrink-0 place-items-center rounded-full bg-solar-500 text-navy-900"><Phone className="size-4" /></a>
       )}
     </li>
   );
