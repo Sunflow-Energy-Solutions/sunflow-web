@@ -19,7 +19,7 @@ export const siteConfig = {
     "Regional Victoria",
   ],
   social: {
-    facebook: "https://www.facebook.com/profile.php?id=61594741628104",
+    facebook: "https://www.facebook.com/sunflowenergysolutionsau/",
     instagram: "https://www.instagram.com/sunflowenergysolutions/",
     linkedin: "https://www.linkedin.com/company/sunflow-energy-solutions-pty-ltd/",
     youtube: "https://www.youtube.com/channel/UCMf-rpJ8ON0wR_28RPWHNOg",
