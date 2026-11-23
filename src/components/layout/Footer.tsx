@@ -37,6 +37,7 @@ const footerColumns = [
       { label: "Blog", href: "/blog" },
       { label: "Contact Us", href: "/contact" },
       { label: "Free Quote", href: "/quote" },
+      { label: "Refer a Friend", href: "/referrals" },
     ],
   },
 ];
@@ -130,7 +131,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved. {siteConfig.abn} &middot; {siteConfig.recNumber}
           </p>
           <div className="flex gap-5">
-            <Link href="/contact" className="hover:text-solar-400">Privacy Policy</Link>
+            <Link href="/privacy" className="hover:text-solar-400">Privacy Policy</Link>
             <Link href="/contact" className="hover:text-solar-400">Terms of Service</Link>
           </div>
         </Container>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Clock, ShieldCheck, Sparkles } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import Container from "@/components/ui/Container";
@@ -59,7 +60,9 @@ export default function QuotePage() {
           </div>
 
           <Reveal delay={100}>
-            <QuoteForm />
+            <Suspense fallback={<div className="min-h-[600px] rounded-3xl border border-mist-200 bg-white" />}>
+              <QuoteForm />
+            </Suspense>
           </Reveal>
         </Container>
       </section>

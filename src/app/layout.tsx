@@ -7,6 +7,8 @@ import ChatWidget from "@/components/chat/ChatWidget";
 import CartDrawer from "@/components/shop/CartDrawer";
 import AttributionCapture from "@/components/ui/AttributionCapture";
 import BackToTop from "@/components/ui/BackToTop";
+import MobileCtaBar from "@/components/layout/MobileCtaBar";
+import AdTags from "@/components/analytics/AdTags";
 import { CartProvider } from "@/lib/cart-context";
 import { siteConfig } from "@/lib/site-config";
 
@@ -83,7 +85,7 @@ export default function RootLayout({
       lang="en-AU"
       className={`${inter.variable} ${sora.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-navy-900">
+      <body className="min-h-full flex flex-col bg-white pb-[68px] text-navy-900 sm:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -104,6 +106,8 @@ export default function RootLayout({
           <CartDrawer />
           <BackToTop />
           <AttributionCapture />
+          <MobileCtaBar />
+          <AdTags />
         </CartProvider>
       </body>
     </html>

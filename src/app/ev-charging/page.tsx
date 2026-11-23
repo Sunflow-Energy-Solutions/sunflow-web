@@ -45,7 +45,7 @@ export default function EvChargingPage() {
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href="/quote" size="md">Get Home Charger Quote</Button>
+                <Button href="/quote?service=ev" size="md">Get Home Charger Quote</Button>
               </div>
             </div>
           </Reveal>
@@ -69,7 +69,7 @@ export default function EvChargingPage() {
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href="/quote" size="md">Get Commercial Quote</Button>
+                <Button href="/quote?service=ev-commercial" size="md">Get Commercial Quote</Button>
               </div>
             </div>
           </Reveal>

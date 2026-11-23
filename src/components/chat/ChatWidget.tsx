@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Headset } from "lucide-react";
 import clsx from "clsx";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/track";
 import { siteConfig } from "@/lib/site-config";
 
 type Message = { id: number; from: "bot" | "user"; text: string };
@@ -137,6 +138,7 @@ export default function ChatWidget() {
       });
 
       if (!res.ok) throw new Error("Request failed");
+      trackLead("chat");
       setShowForm(false);
       addMessage("bot", `Thanks ${name}, we've received your details. Our team will be in touch within one business day.`);
     } catch {
@@ -154,14 +156,14 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Open chat"}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-solar-500 text-navy-950 shadow-xl shadow-solar-500/30 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+        className="fixed bottom-[84px] right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-solar-500 text-navy-950 shadow-xl shadow-solar-500/30 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
 
       <div
         className={clsx(
-          "fixed bottom-24 right-5 z-50 flex h-[min(560px,70vh)] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-mist-200 bg-white shadow-2xl transition-all duration-300 sm:right-6",
+          "fixed bottom-40 right-5 z-50 flex h-[min(560px,70vh)] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-mist-200 bg-white shadow-2xl transition-all duration-300 sm:bottom-24 sm:right-6",
           open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         )}
         role="dialog"

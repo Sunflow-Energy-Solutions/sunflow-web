@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import AddressAutocomplete, { type AddressParts } from "@/components/forms/AddressAutocomplete";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/track";
 import { useCart } from "@/lib/cart-context";
 
 function formatPrice(price: number) {
@@ -60,6 +61,7 @@ export default function QuoteRequestPage() {
       });
 
       if (!res.ok) throw new Error("Request failed");
+      trackLead("ev_order");
       setSubmitted(true);
       clearCart();
     } catch {

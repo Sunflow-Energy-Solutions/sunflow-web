@@ -53,7 +53,7 @@ export default function SolarPage() {
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href="/quote" size="md">Get Residential Quote</Button>
+                <Button href="/quote?service=solar" size="md">Get Residential Quote</Button>
               </div>
             </div>
           </Reveal>
@@ -77,7 +77,7 @@ export default function SolarPage() {
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href="/quote" size="md">Get Commercial Quote</Button>
+                <Button href="/quote?service=commercial-solar" size="md">Get Commercial Quote</Button>
               </div>
             </div>
           </Reveal>

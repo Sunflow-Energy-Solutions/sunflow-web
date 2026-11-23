@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/track";
 import { CheckCircle2, FileUp, Send, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import AddressAutocomplete from "@/components/forms/AddressAutocomplete";
@@ -11,11 +13,24 @@ const serviceOptions = [
   "Commercial Solar",
   "Government Solar",
   "Battery Storage",
+  "Battery for Existing Solar",
   "EV Charger (Home)",
   "EV Charger (Commercial)",
   "Energy Consultation",
   "Not Sure Yet",
 ];
+
+/** /quote?service=battery etc. pre-ticks the matching option (used by page buttons and ad links). */
+const serviceParam: Record<string, string> = {
+  solar: "Residential Solar",
+  "commercial-solar": "Commercial Solar",
+  government: "Government Solar",
+  battery: "Battery Storage",
+  "battery-addon": "Battery for Existing Solar",
+  ev: "EV Charger (Home)",
+  "ev-commercial": "EV Charger (Commercial)",
+  consult: "Energy Consultation",
+};
 
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
@@ -32,9 +47,15 @@ export default function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const searchParams = useSearchParams();
+  const [selectedServices, setSelectedServices] = useState<string[]>(() =>
+    (searchParams.get("service")?.split(",") ?? [])
+      .map((w) => serviceParam[w.trim().toLowerCase()])
+      .filter((s): s is string => Boolean(s))
+  );
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
+
 
   function handleFileChange(selected: File | null) {
     if (selected && selected.size > MAX_FILE_BYTES) {
@@ -71,7 +92,9 @@ export default function QuoteForm() {
           email: data.get("email"),
           address: data.get("address"),
           services: selectedServices,
-          notes: data.get("notes"),
+          notes: [data.get("notes"), data.get("referredBy") ? `Referred by: ${data.get("referredBy")}` : ""]
+            .filter((v) => typeof v === "string" && v.trim())
+            .join("\n\n"),
           marketing: data.get("marketing") === "on",
           attribution: getAttribution(),
           attachment,
@@ -79,6 +102,7 @@ export default function QuoteForm() {
       });
 
       if (!res.ok) throw new Error("Request failed");
+      trackLead("quote");
       setSubmitted(true);
     } catch {
       setError("Something went wrong sending your request. Please try again, or call or email us directly.");
@@ -200,6 +224,20 @@ export default function QuoteForm() {
           className="mt-3 w-full resize-none rounded-xl border border-mist-200 px-4 py-2.5 text-sm outline-none focus:border-solar-500"
         />
       </fieldset>
+
+      <div className="mt-6">
+        <label htmlFor="quoteReferredBy" className="block text-sm font-medium text-navy-800">
+          Referred by someone? <span className="font-normal text-mist-400">(optional)</span>
+        </label>
+        <input
+          id="quoteReferredBy"
+          name="referredBy"
+          type="text"
+          maxLength={120}
+          placeholder="Their name, so we can thank them"
+          className="mt-1.5 w-full rounded-xl border border-mist-200 px-4 py-2.5 text-sm outline-none focus:border-solar-500"
+        />
+      </div>
 
       <label className="mt-6 flex items-start gap-3 text-sm text-mist-500">
         <input type="checkbox" name="marketing" className="mt-0.5 h-4 w-4 accent-solar-600" />

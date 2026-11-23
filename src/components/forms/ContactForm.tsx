@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getAttribution } from "@/lib/attribution";
 import { CheckCircle2, Send } from "lucide-react";
+import { trackLead } from "@/lib/track";
 import Button from "@/components/ui/Button";
 
 export default function ContactForm() {
@@ -32,6 +33,7 @@ export default function ContactForm() {
       });
 
       if (!res.ok) throw new Error("Request failed");
+      trackLead("contact");
       setSubmitted(true);
     } catch {
       setError("Something went wrong sending your message. Please try again, or call or email us directly.");

@@ -144,7 +144,7 @@ export default function BatteryPage() {
                     ))}
                   </ul>
                   <div className="mt-8">
-                    <Button href="/quote" variant={p.featured ? "solar" : "outline"} className="w-full justify-center">
+                    <Button href="/quote?service=battery" variant={p.featured ? "solar" : "outline"} className="w-full justify-center">
                       Get a Quote
                     </Button>
                   </div>
