@@ -14,6 +14,10 @@ function formatPrice(price: number) {
   return new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 }).format(price);
 }
 
+function formatGst(amount: number) {
+  return new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(amount);
+}
+
 export default function QuoteRequestPage() {
   const { items, subtotal, removeItem, clearCart } = useCart();
   const [submitted, setSubmitted] = useState(false);
@@ -29,8 +33,8 @@ export default function QuoteRequestPage() {
     setPostcode(parts.postcode);
   }
 
-  const gst = subtotal * 0.1;
-  const total = subtotal + gst;
+  // Listed prices already include GST, so it is 1/11th of the total rather than an extra charge.
+  const gstIncluded = subtotal / 11;
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,7 +60,7 @@ export default function QuoteRequestPage() {
           marketing: data.get("marketing") === "on",
           attribution: getAttribution(),
           items: items.map(({ product, quantity }) => ({ name: product.name, quantity })),
-          estimatedTotal: formatPrice(total),
+          estimatedTotal: `${formatPrice(subtotal)} (inc. GST)`,
         }),
       });
 
@@ -203,17 +207,13 @@ export default function QuoteRequestPage() {
             ))}
           </ul>
           <div className="mt-6 space-y-2 border-t border-mist-200 pt-5 text-sm">
-            <div className="flex justify-between text-mist-500">
-              <span>Subtotal</span>
+            <div className="flex justify-between font-display text-lg font-bold text-navy-950">
+              <span>Estimated Total</span>
               <span>{formatPrice(subtotal)}</span>
             </div>
             <div className="flex justify-between text-mist-500">
-              <span>GST (10%)</span>
-              <span>{formatPrice(gst)}</span>
-            </div>
-            <div className="flex justify-between font-display text-lg font-bold text-navy-950">
-              <span>Estimated Total</span>
-              <span>{formatPrice(total)}</span>
+              <span>Includes GST</span>
+              <span>{formatGst(gstIncluded)}</span>
             </div>
           </div>
           <p className="mt-4 text-xs text-mist-400">

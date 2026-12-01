@@ -107,7 +107,7 @@ export default function CartDrawer() {
         {items.length > 0 && (
           <div className="border-t border-mist-200 px-6 py-6">
             <div className="flex items-center justify-between text-sm text-mist-500">
-              <span>Subtotal</span>
+              <span>Subtotal (inc. GST)</span>
               <span className="font-display text-lg font-bold text-navy-950">{formatPrice(subtotal)}</span>
             </div>
             <p className="mt-1 text-xs text-mist-400">No payment now — shipping and installation confirmed after we review your request.</p>
