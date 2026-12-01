@@ -1976,7 +1976,7 @@ export const residentialChargers: ResidentialCharger[] = [
     category: `Residential`,
     brand: `StarCharge Halo`,
     variant: `AD20074EU1923`,
-    price: 5990,
+    price: 6999,
     priceDisplay: null,
     phase: `Single`,
     power: `7.4kW`,
