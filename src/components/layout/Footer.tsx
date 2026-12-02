@@ -33,7 +33,7 @@ const footerColumns = [
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Projects & Gallery", href: "/projects" },
+      { label: "Projects", href: "/projects" },
       { label: "Blog", href: "/blog" },
       { label: "Contact Us", href: "/contact" },
       { label: "Free Quote", href: "/quote" },

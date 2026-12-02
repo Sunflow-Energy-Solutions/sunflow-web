@@ -1,16 +1,40 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calculator, Leaf, PiggyBank, TrendingUp } from "lucide-react";
+import { Calculator, Leaf, PiggyBank, Sun } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 
+/**
+ * Deliberately conservative, ballpark assumptions. Savings depend on how much solar is used on site, so results are
+ * shown as a range and there is no price or payback figure (those come from a real quote).
+ */
 const PROPERTY_TYPES = [
-  { label: "Residential", value: "residential", ratePerKw: 1350 },
-  { label: "Commercial", value: "commercial", ratePerKw: 1550 },
-];
+  {
+    label: "Residential",
+    value: "residential",
+    supplyPerMonth: 35, // daily supply charge, which solar can't reduce
+    rate: 0.3, // $/kWh bought from the grid
+    maxKw: 13,
+    selfUse: { solar: [0.3, 0.45], battery: [0.6, 0.8] },
+  },
+  {
+    label: "Commercial",
+    value: "commercial",
+    supplyPerMonth: 60,
+    rate: 0.25,
+    maxKw: 100,
+    selfUse: { solar: [0.6, 0.85], battery: [0.75, 0.95] },
+  },
+] as const;
+
+const FEED_IN = 0.04; // $/kWh for exported solar
+const KWH_PER_KW_YEAR = 1300; // typical Melbourne yield
+const GRID_T_CO2_PER_KWH = 0.00078; // approx. Victorian grid emissions factor
+
+const roundTo = (value: number, step: number) => Math.round(value / step) * step;
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-AU", {
@@ -26,23 +50,27 @@ export default function SavingsCalculator() {
   const [hasBattery, setHasBattery] = useState(false);
 
   const results = useMemo(() => {
-    const monthlyBill = bill;
-    const annualBill = monthlyBill * 12;
-    const offsetRate = propertyType === "residential" ? 0.82 : 0.75;
-    const annualSavings = annualBill * offsetRate * (hasBattery ? 1.12 : 1);
-    const recommendedKw = Math.max(4, Math.round((monthlyBill / 45) * 2) / 2);
-    const rate = PROPERTY_TYPES.find((p) => p.value === propertyType)!.ratePerKw;
-    const systemCost = recommendedKw * rate + (hasBattery ? 9500 : 0);
-    const paybackYears = systemCost / annualSavings;
-    const co2TonnesPerYear = recommendedKw * 1.4;
+    const p = PROPERTY_TYPES.find((t) => t.value === propertyType)!;
+    const usageCostPerYear = Math.max(0, bill - p.supplyPerMonth) * 12;
+    const usageKwh = usageCostPerYear / p.rate;
+    const kw = Math.min(p.maxKw, Math.max(3, roundTo(usageKwh / KWH_PER_KW_YEAR, 0.5)));
+    const generation = kw * KWH_PER_KW_YEAR;
+    const [lowShare, highShare] = hasBattery ? p.selfUse.battery : p.selfUse.solar;
+
+    const savingsAt = (share: number) => {
+      const usedOnSite = Math.min(generation * share, usageKwh);
+      const exported = generation - usedOnSite;
+      return Math.min(usageCostPerYear, usedOnSite * p.rate + exported * FEED_IN);
+    };
 
     return {
-      annualSavings: Math.round(annualSavings),
-      tenYearSavings: Math.round(annualSavings * 10),
-      recommendedKw,
-      systemCost: Math.round(systemCost),
-      paybackYears: Math.max(1.5, Math.round(paybackYears * 10) / 10),
-      co2TonnesPerYear: Math.round(co2TonnesPerYear * 10) / 10,
+      savingsLow: roundTo(savingsAt(lowShare), 50),
+      savingsHigh: roundTo(savingsAt(highShare), 50),
+      kw,
+      generation: roundTo(generation, 100),
+      selfUse: `${Math.round(lowShare * 100)}–${Math.round(highShare * 100)}%`,
+      co2TonnesPerYear: Math.round(generation * GRID_T_CO2_PER_KWH * 10) / 10,
+      atMax: kw === p.maxKw,
     };
   }, [bill, propertyType, hasBattery]);
 
@@ -52,7 +80,7 @@ export default function SavingsCalculator() {
         <SectionHeading
           eyebrow="Savings Calculator"
           title="See what solar could save you"
-          description="Get an instant, ballpark estimate — then request a free, no-obligation quote for exact numbers tailored to your property."
+          description="Get a quick ballpark range, then request a free, no-obligation quote for numbers based on your actual bills and roof."
         />
 
         <Reveal delay={100}>
@@ -115,45 +143,49 @@ export default function SavingsCalculator() {
             <div className="flex flex-col justify-between bg-navy-950 p-8 text-white sm:p-10">
               <div>
                 <p className="text-sm font-medium text-mist-300">Your estimated results</p>
+                <div className="mt-5">
+                  <div className="flex items-center gap-1.5 text-solar-400">
+                    <PiggyBank className="h-4 w-4" />
+                    <span className="text-xs font-medium uppercase tracking-wide">Estimated savings per year</span>
+                  </div>
+                  <p className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">
+                    {formatCurrency(results.savingsLow)} – {formatCurrency(results.savingsHigh)}
+                  </p>
+                </div>
                 <div className="mt-5 grid grid-cols-2 gap-5">
                   <div>
-                    <div className="flex items-center gap-1.5 text-solar-400">
-                      <PiggyBank className="h-4 w-4" />
-                      <span className="text-xs font-medium uppercase tracking-wide">Annual savings</span>
-                    </div>
-                    <p className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">
-                      {formatCurrency(results.annualSavings)}
+                    <span className="text-xs font-medium uppercase tracking-wide text-mist-400">Possible system size</span>
+                    <p className="mt-1.5 font-display text-xl font-semibold">
+                      {results.kw} kW{results.atMax ? "+" : ""}
                     </p>
                   </div>
                   <div>
-                    <div className="flex items-center gap-1.5 text-solar-400">
-                      <TrendingUp className="h-4 w-4" />
-                      <span className="text-xs font-medium uppercase tracking-wide">10-year savings</span>
+                    <div className="flex items-center gap-1.5 text-mist-400">
+                      <Sun className="h-3.5 w-3.5" />
+                      <span className="text-xs font-medium uppercase tracking-wide">Solar per year</span>
                     </div>
-                    <p className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">
-                      {formatCurrency(results.tenYearSavings)}
+                    <p className="mt-1.5 font-display text-xl font-semibold">
+                      ~{results.generation.toLocaleString("en-AU")} kWh
                     </p>
-                  </div>
-                  <div>
-                    <span className="text-xs font-medium uppercase tracking-wide text-mist-400">Recommended system</span>
-                    <p className="mt-1.5 font-display text-xl font-semibold">{results.recommendedKw} kW</p>
-                  </div>
-                  <div>
-                    <span className="text-xs font-medium uppercase tracking-wide text-mist-400">Est. payback period</span>
-                    <p className="mt-1.5 font-display text-xl font-semibold">{results.paybackYears} yrs</p>
                   </div>
                 </div>
+                <p className="mt-4 text-sm text-mist-300">
+                  Assumes about {results.selfUse} of your solar is used on site{hasBattery ? " with a battery" : ""}. The rest is
+                  exported at a low feed-in rate.
+                </p>
                 <div className="mt-5 flex items-center gap-2 rounded-xl bg-white/5 px-4 py-3 text-sm text-mist-200">
                   <Leaf className="h-4 w-4 shrink-0 text-solar-400" />
-                  Cuts approx. {results.co2TonnesPerYear} tonnes of CO&#8322; per year
+                  {`Around ${results.co2TonnesPerYear} tonnes of CO₂ a year from clean solar instead of the grid`}
                 </div>
               </div>
 
               <Button href="/quote" size="lg" className="mt-8 w-full justify-center">
                 Get My Accurate Free Quote
               </Button>
-              <p className="mt-3 text-center text-xs text-mist-400">
-                Estimate only. Final pricing confirmed after a free site assessment.
+              <p className="mt-3 text-center text-xs leading-relaxed text-mist-400">
+                A rough guide only, not a quote. Based on typical Melbourne sun, a grid price of about{" "}
+                {propertyType === "residential" ? "30" : "25"}c/kWh and a 4c feed-in tariff. Your real savings depend on your
+                roof, tariff and when you use power, which we work out from your bills in a free assessment.
               </p>
             </div>
           </div>
