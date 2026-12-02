@@ -22,7 +22,30 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date, url: `/blog/${post.slug}` },
   };
+}
+
+/**
+ * Article paragraphs are plain strings. A string starting with "## " is a section heading, and a string whose lines all
+ * start with "- " is a bullet list.
+ */
+function Block({ text }: { text: string }) {
+  if (text.startsWith("## ")) {
+    return <h2 className="pt-4 font-display text-xl font-semibold text-navy-950 sm:text-2xl">{text.slice(3)}</h2>;
+  }
+  const lines = text.split("\n");
+  if (lines.every((l) => l.startsWith("- "))) {
+    return (
+      <ul className="list-disc space-y-2 pl-6">
+        {lines.map((l, i) => (
+          <li key={i}>{l.slice(2)}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{text}</p>;
 }
 
 function formatDate(dateStr: string) {
@@ -38,8 +61,24 @@ export default async function BlogArticlePage({
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) notFound();
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: { "@type": "Organization", name: "Sunflow Energy Solutions" },
+    publisher: {
+      "@type": "Organization",
+      name: "Sunflow Energy Solutions",
+      logo: { "@type": "ImageObject", url: "https://www.sunflowenergysolutions.com.au/images/logo-transparent.png" },
+    },
+    mainEntityOfPage: `https://www.sunflowenergysolutions.com.au/blog/${post.slug}`,
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <article className="bg-white py-32 sm:py-36">
         <Container className="max-w-3xl">
           <Reveal>
@@ -73,7 +112,7 @@ export default async function BlogArticlePage({
           <Reveal delay={150}>
             <div className="prose-content mt-10 space-y-5 border-t border-mist-200 pt-10 text-base leading-relaxed text-navy-800">
               {post.content.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
+                <Block key={i} text={paragraph} />
               ))}
             </div>
           </Reveal>
