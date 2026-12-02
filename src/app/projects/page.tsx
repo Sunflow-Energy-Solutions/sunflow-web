@@ -1,45 +1,55 @@
 import type { Metadata } from "next";
-import { Battery, Building2, Home, MapPin, Sun, Zap } from "lucide-react";
+import Image from "next/image";
+import { MapPin } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import QuoteCtaBanner from "@/components/home/QuoteCtaBanner";
-import BeforeAfterSlider from "@/components/projects/BeforeAfterSlider";
 
 export const metadata: Metadata = {
-  title: "Projects & Gallery",
+  title: "Projects",
   description:
-    "Browse recent Sunflow Energy Solutions installations, before & after transformations and case studies across residential, commercial and government sites in Victoria.",
+    "Recent Sunflow Energy Solutions installations in Melbourne: solar with a FoxESS battery, and a Sigenergy home battery with DC EV charging.",
 };
 
-const installations = [
-  { name: "Berwick Family Home", type: "Residential Solar + Battery", size: "10kW + 13.5kWh", Icon: Home },
-  { name: "Richmond Retail Fitout", type: "Commercial Solar", size: "85kW", Icon: Building2 },
-  { name: "Geelong Council Depot", type: "Government EV Charging", size: "6-bay 22kW", Icon: Zap },
-  { name: "Brighton Coastal Residence", type: "Residential Solar + EV", size: "8.8kW + 7kW Charger", Icon: Sun },
-  { name: "Dandenong Logistics Hub", type: "Commercial Battery Storage", size: "120kWh", Icon: Battery },
-  { name: "Ballarat Family Home", type: "Residential Solar", size: "13.3kW", Icon: Home },
-];
-
-const caseStudies = [
+/**
+ * Real Sunflow jobs only. Both customers agreed to be featured on condition they stay anonymous: never name the
+ * customer, suburb or street, and only use the cleaned photos (plates, people, street views and labels removed).
+ */
+const projects = [
   {
-    title: "Cutting a Richmond retailer's demand charges by 38%",
+    title: "Solar and battery for a Melbourne home",
+    area: "Melbourne's south-east",
     summary:
-      "An 85kW commercial rooftop system paired with load monitoring reduced peak demand charges and delivered payback in under 4 years.",
-    stats: [{ label: "Annual savings", value: "$24,600" }, { label: "Payback period", value: "3.8 yrs" }],
+      "All-black solar panels on a tiled roof, paired with a FoxESS hybrid inverter and a modular battery stack, so the household can keep using its own solar after the sun goes down.",
+    installed: [
+      "All-black solar panels on a tiled roof",
+      "FoxESS hybrid inverter",
+      "FoxESS modular battery stack on a level slab",
+      "Neat conduit runs, labelled isolation and full safety signage",
+    ],
+    main: { src: "/images/projects/se-battery.jpg", alt: "FoxESS hybrid inverter and battery stack mounted on a brick wall", w: 1080, h: 1350 },
+    extra: [
+      { src: "/images/projects/se-panels.jpg", alt: "Row of all-black solar panels on a tiled roof", w: 1080, h: 740 },
+      { src: "/images/projects/se-panel-closeup.jpg", alt: "Close-up of an all-black solar panel", w: 1080, h: 1350 },
+    ],
   },
   {
-    title: "Whole-home energy independence in Brighton",
+    title: "Home battery with DC EV charging",
+    area: "Melbourne's north",
     summary:
-      "Solar, battery and EV charging installed together gave this beachside family near-total energy independence, even through summer blackouts.",
-    stats: [{ label: "Grid reliance cut", value: "91%" }, { label: "Backup runtime", value: "3+ days" }],
-  },
-  {
-    title: "Geelong Council fleet electrification rollout",
-    summary:
-      "A 6-bay commercial charging hub with load management now powers the council's growing EV fleet without straining local infrastructure.",
-    stats: [{ label: "Vehicles supported", value: "24" }, { label: "Rollout time", value: "6 weeks" }],
+      "A three-phase Sigenergy system that stores solar in a large battery and charges the owners' EV from solar and the battery through a DC charger, which is much faster than a standard home wallbox.",
+    installed: [
+      "Sigenergy 20 kW three-phase hybrid inverter",
+      "45.2 kWh Sigenergy battery stack",
+      "Sigenergy DC EV charger, up to 25 kW",
+      "Bollard protection, tidy cabling and full safety signage",
+    ],
+    main: { src: "/images/projects/north-system.jpg", alt: "Sigenergy inverter and battery stack installed in a garage", w: 1080, h: 1440 },
+    extra: [
+      { src: "/images/projects/north-ev-charger.jpg", alt: "Sigenergy DC EV charger mounted on a garage wall", w: 1080, h: 1440 },
+      { src: "/images/projects/north-signage.jpg", alt: "Battery safety signage and shutdown procedure", w: 1080, h: 1441 },
+    ],
   },
 ];
 
@@ -47,75 +57,62 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Projects & Gallery"
-        title="Real installations across Melbourne and Victoria"
-        description="Explore recent solar, battery and EV charging projects — from single homes to commercial and government sites."
+        eyebrow="Projects"
+        title="Recent installations in Melbourne"
+        description="A look at some of our recent solar, battery and EV charging jobs. Customer details are kept private."
       />
 
-      <section className="bg-white py-24 sm:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Before & After"
-            title="See the transformation"
-            description="Drag the slider to compare before and after our installation teams get to work."
-          />
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <Reveal>
-              <BeforeAfterSlider title="Berwick Family Home" location="Berwick, VIC — 10kW Solar + Battery" />
+      {projects.map((p, idx) => (
+        <section key={p.title} className={`${idx % 2 === 0 ? "bg-white" : "bg-mist-50"} py-20 sm:py-24`}>
+          <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
+            <Reveal className={idx % 2 === 1 ? "lg:order-2" : undefined}>
+              <div className="overflow-hidden rounded-3xl border border-mist-200 bg-mist-100">
+                <Image
+                  src={p.main.src}
+                  alt={p.main.alt}
+                  width={p.main.w}
+                  height={p.main.h}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="aspect-[4/5] h-auto w-full object-cover"
+                />
+              </div>
             </Reveal>
+
             <Reveal delay={100}>
-              <BeforeAfterSlider title="Richmond Retail Fitout" location="Richmond, VIC — 85kW Commercial Solar" />
+              <p className="flex items-center gap-1.5 text-sm font-medium text-solar-600">
+                <MapPin className="h-4 w-4" /> {p.area}
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-semibold text-navy-950 sm:text-3xl">{p.title}</h2>
+              <p className="mt-4 text-base leading-relaxed text-mist-500">{p.summary}</p>
+
+              <h3 className="mt-8 text-xs font-semibold uppercase tracking-wide text-navy-800">What we installed</h3>
+              <ul className="mt-3 space-y-2.5 text-sm text-navy-800">
+                {p.installed.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-solar-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                {p.extra.map((img) => (
+                  <div key={img.src} className="overflow-hidden rounded-2xl border border-mist-200 bg-mist-100">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.w}
+                      height={img.h}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="aspect-square h-auto w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
             </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-mist-50 py-24 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="Recent Installations" title="A snapshot of our recent work" />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {installations.map(({ name, type, size, Icon }, i) => (
-              <Reveal key={name} delay={i * 70}>
-                <div className="flex h-full flex-col rounded-2xl border border-mist-200 bg-white p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-solar-400">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-display font-semibold text-navy-950">{name}</h3>
-                  <p className="mt-1 text-sm text-mist-500">{type}</p>
-                  <p className="mt-3 text-sm font-medium text-solar-600">{size}</p>
-                  <p className="mt-4 flex items-center gap-1.5 text-xs text-mist-400">
-                    <MapPin className="h-3.5 w-3.5" /> Victoria, Australia
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-24 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="Case Studies" title="The results speak for themselves" />
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {caseStudies.map((cs, i) => (
-              <Reveal key={cs.title} delay={i * 100}>
-                <div className="flex h-full flex-col rounded-3xl border border-mist-200 bg-mist-50 p-8">
-                  <h3 className="font-display text-lg font-semibold leading-snug text-navy-950">{cs.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-mist-500">{cs.summary}</p>
-                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-mist-200 pt-5">
-                    {cs.stats.map((stat) => (
-                      <div key={stat.label}>
-                        <p className="font-display text-xl font-bold text-solar-600">{stat.value}</p>
-                        <p className="text-xs text-mist-500">{stat.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      ))}
 
       <QuoteCtaBanner />
     </>
