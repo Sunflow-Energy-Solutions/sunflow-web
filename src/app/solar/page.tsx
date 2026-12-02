@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const benefits = [
-  { Icon: TrendingDown, title: "Slash Your Energy Bills", desc: "Cut your electricity costs by up to 90% with a correctly sized, high-efficiency solar system." },
+  { Icon: TrendingDown, title: "Slash Your Energy Bills", desc: "Use your own sunshine instead of buying power from the grid, with a correctly sized, high-efficiency solar system." },
   { Icon: Zap, title: "Energy Independence", desc: "Generate your own clean power and rely less on the grid and rising energy prices." },
   { Icon: ShieldCheck, title: "Long-Term Reliability", desc: "Tier-1 panels and inverters backed by 10–30 year warranties and CEC-accredited installation." },
   { Icon: Sun, title: "Boost Property Value", desc: "Solar systems are proven to increase resale value and buyer appeal for homes and commercial sites." },
@@ -45,7 +45,7 @@ export default function SolarPage() {
                 orientation and future plans — including EV charging and battery storage.
               </p>
               <ul className="mt-6 space-y-2.5 text-sm text-navy-800">
-                {["6.6kW – 13.3kW systems for most homes", "Solar Victoria rebate & interest-free loan support", "Single-day installation by licensed electricians", "Real-time monitoring via app"].map((item) => (
+                {["Systems sized to your usage, often 6.6kW – 13kW", "Solar Victoria rebate & interest-free loan support", "Single-day installation by licensed electricians", "Real-time monitoring via app"].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-solar-500" />
                     {item}

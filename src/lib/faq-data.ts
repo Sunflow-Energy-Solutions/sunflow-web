@@ -1,27 +1,27 @@
 export const solarFaqs = [
   {
     q: "How much can I save by switching to solar?",
-    a: "Most Victorian households cut their electricity bills by 70–90% once solar is installed, with typical payback periods of 3–5 years depending on system size, energy usage and available rebates. Our free consultation gives you a tailored savings estimate for your property.",
+    a: "It depends on your home. Savings come from the solar you use yourself, so households that use more power during the day, or add a battery, save the most. With feed-in tariffs now low, exporting is worth far less than using your own solar. Your system size, electricity plan and any rebates also matter. Our free consultation uses your actual bills and smart meter data to give you a realistic savings and payback estimate for your property.",
   },
   {
     q: "Am I eligible for government solar rebates in Victoria?",
-    a: "Victoria offers Solar Homes rebates and interest-free loans for eligible households, plus federal Small-scale Technology Certificates (STCs) that apply to every accredited installation. Our consultants check your eligibility and handle the rebate paperwork for you.",
+    a: "Eligible Victorian owner-occupiers may be able to get a Solar Homes rebate and an interest-free loan from Solar Victoria. Income, property value and other conditions apply. Eligible solar systems and home batteries also earn federal certificates (STCs), which installers apply as an upfront discount on your quote. Programs change regularly, so we check what you're eligible for when we quote and handle the paperwork for you.",
   },
   {
     q: "How long does a residential solar installation take?",
-    a: "A typical residential system is designed within a week of your site assessment and installed in a single day by our licensed electricians, with grid connection approval usually finalised within 5–10 business days.",
+    a: "Most home solar systems are installed in a single day by our licensed electricians once the design is approved. Your electricity distributor also needs to approve the connection, and how long that takes varies between networks. We lodge the application for you and keep you updated.",
   },
   {
     q: "What size solar system do I need?",
-    a: "System size depends on your roof space, energy usage and future plans (like adding an EV or battery). Our consultants use your recent bills and roof data to recommend the right size — most homes install between 6.6kW and 13.3kW.",
+    a: "System size depends on your roof space, energy usage and future plans (like adding an EV or battery). Our consultants use your recent bills and roof data to recommend the right size — many homes choose a system of roughly 6.6kW to 13kW, but the right size is the one that matches how you use power.",
   },
   {
     q: "Do you install commercial and government solar projects?",
-    a: "Yes — our commercial team delivers rooftop and ground-mount solar for offices, warehouses, retail, schools and government facilities across Victoria, including full engineering, compliance and grant-application support.",
+    a: "Yes. We design and install solar for offices, warehouses, retail, schools and government sites across Victoria, including the engineering, compliance and help with grant or incentive applications.",
   },
   {
     q: "What warranty comes with my solar system?",
-    a: "Panels typically carry 25–30 year performance warranties, inverters 10–12 years, and our workmanship is guaranteed for 10 years — all backed by Clean Energy Council accredited installation.",
+    a: "Quality panels typically carry 25–30 year performance warranties, and inverters usually come with a manufacturer warranty of 5–10 years, sometimes extendable. Our workmanship is guaranteed for 10 years, and every system is installed by Clean Energy Council accredited installers. We give you the exact warranty terms for your equipment with your quote.",
   },
 ];
 
