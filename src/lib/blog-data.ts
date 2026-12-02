@@ -133,7 +133,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Your property's power supply quietly determines how big your solar, battery and EV charging system can go. Here's how to check which one you have.",
     category: "Guides",
-    date: "2026-06-18",
+    date: "2026-11-25",
     readTime: "5 min read",
     author: "Sunflow Energy Team",
     content: [
@@ -152,7 +152,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Feed-in tariffs have been falling for years while retail electricity prices keep climbing. Here's what that gap means for how you should be using your solar.",
     category: "Solar",
-    date: "2026-05-07",
+    date: "2026-11-20",
     readTime: "5 min read",
     author: "Sunflow Energy Team",
     content: [
@@ -170,7 +170,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Not all installers are equal. Here are the questions worth asking before you sign a quote, and the red flags that should make you pause.",
     category: "Guides",
-    date: "2026-03-25",
+    date: "2026-11-16",
     readTime: "6 min read",
     author: "Sunflow Energy Team",
     content: [
@@ -252,7 +252,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "From switchboard capacity to council approvals — here's what actually determines your EV charger installation cost and timeline.",
     category: "EV Charging",
-    date: "2026-01-14",
+    date: "2026-11-09",
     readTime: "4 min read",
     author: "Sunflow Energy Team",
     content: [
